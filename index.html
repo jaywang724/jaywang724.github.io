@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f9fe">
+  <meta name="description" content="Jin Wang, robotics researcher working on Physical AI, robot learning, and humanoids.">
+  <title>Jin Wang</title>
+  <script src="theme.js"></script>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/poppins-semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/poppins-light.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="scene.css?v=3">
+  <script defer src="portfolio.js"></script>
+  <script defer src="projects.js"></script>
+  <script defer src="robot-portrait-regions.js?v=2"></script>
+  <script defer src="robots.js?v=2"></script>
+  <script defer src="g1-points.js"></script>
+  <script defer src="g1-motion.js"></script>
+  <script defer src="centauro-motion.js"></script>
+  <script defer src="centauro-points.js"></script>
+  <script defer src="point-renderer.js"></script>
+  <script defer src="hero-dots.js"></script>
+  <script defer src="scene.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-brand" href="#home">Jin Wang</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#home" aria-current="location">Home</a>
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#project">Project</a>
+      <a href="#robots">Robots</a>
+    </nav>
+    <div class="theme-switch" role="group" aria-label="Color theme" hidden>
+      <button type="button" data-theme-choice="light" aria-label="Day mode" aria-pressed="false" title="Day mode"><span class="theme-icon sun-icon" aria-hidden="true"></span></button>
+      <button type="button" data-theme-choice="dark" aria-label="Night mode" aria-pressed="false" title="Night mode"><span class="theme-icon moon-icon" aria-hidden="true"></span></button>
+    </div>
+  </header>
+  <svg class="topic-symbols" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="topic-humanoid" viewBox="0 0 24 24">
+      <circle cx="12" cy="5" r="2.4"/><path d="M5 10h14m-7 0v5m0 0-4.5 6m4.5-6 4.5 6"/>
+    </symbol>
+    <symbol id="topic-interaction" viewBox="0 0 24 24">
+      <path d="M9 7H5a2 2 0 0 0-2 2v7l3-2h3m1-6h8a3 3 0 0 1 3 3v6l-3-2h-8a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2Z"/>
+    </symbol>
+    <symbol id="topic-agent" viewBox="0 0 24 24">
+      <circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="m10.8 7.2-4.6 8.5m7-8.5 4.6 8.5M7.5 18h9"/>
+    </symbol>
+    <symbol id="topic-learning" viewBox="0 0 24 24">
+      <path d="M4 20h16M7 16v-3m5 3V9m5 7V5"/>
+    </symbol>
+    <symbol id="topic-foundation-model" viewBox="0 0 24 24">
+      <path d="m12 3 8 4.5-8 4.5-8-4.5L12 3Zm-8 9L12 16.5 20 12m-16 4.5L12 21l8-4.5"/>
+    </symbol>
+    <symbol id="topic-medical" viewBox="0 0 24 24">
+      <path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5Z"/>
+    </symbol>
+    <symbol id="topic-dual-arm" viewBox="0 0 24 24">
+      <path d="M5 21v-8l4-4V5m10 16v-8l-4-4V5M7 5l2-2 2 2m2 0 2-2 2 2"/>
+    </symbol>
+    <symbol id="topic-wheels" viewBox="0 0 24 24">
+      <circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/><path d="m7 14 3-8h4l3 8M9 10h6"/>
+    </symbol>
+    <symbol id="topic-reinforcement" viewBox="0 0 24 24">
+      <path d="M20 10a8 8 0 0 0-14-3l-2 3m0-4v4h4m-4 4a8 8 0 0 0 14 3l2-3m0 4v-4h-4"/>
+    </symbol>
+    <symbol id="topic-manipulation" viewBox="0 0 24 24">
+      <path d="M3 21h11m-6 0v-5l6-6m2-1 3 2v4m0-4 3 1"/><circle cx="14" cy="7.5" r="2.5"/><path d="m8 16-4-6 4-4 4 1"/>
+    </symbol>
+    <symbol id="topic-language" viewBox="0 0 24 24">
+      <path d="M4 5h16v11h-9l-5 3v-3H4Zm4 4h8m-8 3h5"/>
+    </symbol>
+  </svg>
+  <main class="portfolio-main">
+    <div class="portfolio-background" aria-hidden="true">
+      <canvas class="dot-matrix" id="site-dots"></canvas>
+    </div>
+    <section class="hero" id="home" aria-labelledby="name">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <h1 id="name">Jin Wang</h1>
+          <p class="role">ROBOTICS RESEARCHER | PH. D.</p>
+          <p class="specialization">
+            <span>Specialized in</span>
+            <code data-typewriter><span class="typewriter-source">Physical AI, Robot Learning, Humanoids.</span></code>
+          </p>
+          <p class="motto">Stay Passionate, Stay Focused 🚀</p>
+          <a href="#about" class="scroll-cue" aria-label="Scroll down to About"><span aria-hidden="true"></span></a>
+        </div>
+        <div class="scene">
+          <canvas class="dot-field" id="dot-field" aria-hidden="true"></canvas>
+          <canvas class="robot" id="robot" role="img" aria-label="A Unitree G1 walks, runs, and carries a box. The view then follows CENTAURO as it rolls, steps on four wheeled legs, and lifts an object from a table. Both particle robots leave trails and respond to the pointer before the sequence repeats."></canvas>
+        </div>
+      </div>
+    </section>
+    <section class="about-section" id="about" aria-label="About">
+      <div class="about-inner" data-dot-glass>
+        <div class="about-identity">
+          <figure class="about-portrait">
+            <img src="images/jin-wang-illustration.webp" alt="Illustrated portrait of Jin Wang" width="1024" height="1024" fetchpriority="low" decoding="async">
+          </figure>
+          <ul class="about-links" aria-label="Professional profiles and contact">
+            <!-- Google Scholar, Gmail and X marks from Simple Icons. LinkedIn from Bootstrap Icons. -->
+            <li>
+              <a href="https://scholar.google.com/citations?user=hqhsz-IAAAAJ" aria-label="Google Scholar" title="Google Scholar" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/jin-wang-01/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                  <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:wangshin.v@gmail.com" aria-label="Email Jin Wang" title="Email Jin Wang">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://x.com/VWangshin" aria-label="X" title="X" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="about-copy">
+          <h2 class="about-greeting">Hi! I am Jin Wang.</h2>
+          <p class="about-biography">
+            I obtained my Ph. D. in Bioengineering and Robotics at
+            <a href="https://www.iit.it/" target="_blank" rel="noopener noreferrer">Italian Institute of Technology</a>
+            (IIT), advised by
+            <a href="https://hhcm.iit.it/our-staff-details/-/people/nikos-tsagarakis" target="_blank" rel="noopener noreferrer">Nikos Tsagarakis</a>
+            as part of the Humanoids and Human Centered Mechatronics
+            (<a href="https://hhcm.iit.it/home" target="_blank" rel="noopener noreferrer">HHCM</a>) lab.
+            I was a visiting researcher at the
+            <a href="https://ori.ox.ac.uk/" target="_blank" rel="noopener noreferrer">Oxford Robotics Institute</a>,
+            University of Oxford, working with
+            <a href="https://ihavoutis.github.io/" target="_blank" rel="noopener noreferrer">Ioannis Havoutis</a>.
+          </p>
+          <section class="about-research" aria-labelledby="about-research-title">
+            <h3 id="about-research-title">Research Interest</h3>
+            <p>My research interests lie in <strong>Humanoids</strong>, Physical <strong>AI</strong> and <strong>Robot learning</strong>. More specifically, I’m focusing on autonomous robotic loco-manipulation, integrating robotic foundation models into realworld tasks and improving autonomy through learning.</p>
+            <p>I am deeply committed to cross-disciplinary teamwork, leveraging engineering mindsets to address real-world challenges. And I’m passionate about novel robotic design and exploring the intelligence and potential value of robots.</p>
+          </section>
+          <a class="about-contact" href="#contact">Get in touch<span aria-hidden="true"></span></a>
+        </div>
+      </div>
+    </section>
+    <section class="research-section" id="research" aria-labelledby="research-title">
+      <div class="research-inner">
+        <h2 id="research-title">Featured Research</h2>
+        <div class="publication-list">
+          <article class="publication" data-dot-glass aria-labelledby="roboassist-title">
+            <a class="publication-preview" data-publication-preview href="https://roboassist.github.io/#project-video" aria-label="Watch the video for RoboAssist: Interactive Human-Humanoid Planning for Long-Horizon Surgical Assistance" target="_blank" rel="noopener noreferrer">
+              <video muted playsinline loop preload="none" aria-hidden="true"
+                poster="images/publications/roboassist.webp" data-preview-src="videos/publications/roboassist.mp4" width="768" height="432"></video>
+              <span class="publication-play" aria-hidden="true"></span>
+            </a>
+            <div class="publication-info">
+              <ul class="publication-topics" aria-label="Research topics">
+                <li><svg aria-hidden="true" focusable="false"><use href="#topic-agent"/></svg>Agentic Robotics</li>
+                <li><svg aria-hidden="true" focusable="false"><use href="#topic-interaction"/></svg>Human-Robot Interaction</li>
+                <li><svg aria-hidden="true" focusable="false"><use href="#topic-humanoid"/></svg>Humanoids</li>
+              </ul>
+              <h3 class="publication-title" id="roboassist-title"><a href="https://roboassist.github.io/" target="_blank" rel="noopener noreferrer">RoboAssist: Interactive Human-Humanoid Planning for Long-Horizon Surgical Assistance</a></h3>
+              <p class="publication-authors">Jingwei Jia, Keyu Zhou, Jiewei Wang, Peisen Xu, Xingyuan Zhou, Liang Wang, Jiming Chen, Gaofeng Li, <strong>Jin Wang</strong>, Shunlei Li</p>
+              <p class="publication-venue">arXiv preprint · 2026</p>
+              <ul class="publication-links" aria-label="Publication links">
+                <li><a href="https://roboassist.github.io/" target="_blank" rel="noopener noreferrer">Website</a></li>
+                <li><a href="https://arxiv.org/abs/2609.39384" target="_blank" rel="noopener noreferrer">arXiv</a></li>
+                <li><a href="https://roboassist.github.io/#project-video" target="_blank" rel="noopener noreferrer">Video</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="publication" data-dot-glass aria-labelledby="vlp-title">
+            <a class="publication-preview" data-publication-preview href="https://youtu.be/F2d5aQUOMbM" aria-label="Watch the video for Vision-Language-Policy Model for Dynamic Robot Task Planning" target="_blank" rel="noopener noreferrer">
+              <video muted playsinline loop preload="none" aria-hidden="true"
+                poster="images/publications/vlp.webp" data-preview-src="videos/publications/vlp.mp4" width="768" height="432"></video>
+              <span class="publication-play" aria-hidden="true"></span>
+            </a>
+            <div class="publication-info">
+              <ul class="publication-topics" aria-label="Research topics">
+                <li><svg aria-hidden="true" focusable="false"><use href="#topic-foundation-model"/></svg>Robot Foundation Model</li>
+                <li><svg aria-hidden="true" focusable="false"><use href="#topic-learning"/></svg>Robot Learning</li>
+              </ul>
+              <h3 class="publication-title" id="vlp-title"><a href="https://robovlp.github.io/" target="_blank" rel="noopener noreferrer">Vision-Language-Policy Model for Dynamic Robot Task Planning</a></h3>
+              <p class="publication-authors"><strong>Jin Wang</strong>, Kim Tien Ly, Jacques Cloete, Jin Jin, Nikos Tsagarakis, Ioannis Havoutis</p>
+              <p class="publication-venue">arXiv preprint · 2025</p>
+              <ul class="publication-links" aria-label="Publication links">
+                <li><a href="https://robovlp.github.io/" target="_blank" rel="noopener noreferrer">Website</a></li>
+                <li><a href="https://arxiv.org/abs/2512.19178" target="_blank" rel="noopener noreferrer">arXiv</a></li>
+                <li><a href="https://youtu.be/F2d5aQUOMbM" target="_blank" rel="noopener noreferrer">Video</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="publication" data-dot-glass aria-labelledby="thinking-with-memory-title">
+            <div class="publication-preview" data-publication-preview data-youtube-id="VUyRaD5ys6U">
+              <a href="https://youtu.be/VUyRaD5ys6U" aria-label="Watch the video for Thinking-with-Memory: Empowering Robots with Transferable Embodied Cognition" target="_blank" rel="noopener noreferrer">
+                <img src="images/publications/thinking-with-memory.webp" alt="Cognition and memory framework for transferable embodied skills" width="768" height="432" loading="lazy" decoding="async">
+                <span class="publication-play" aria-hidden="true"></span>
+              </a>
+              <div class="publication-embed">
+                <iframe title="Thinking-with-Memory demo preview" aria-hidden="true" tabindex="-1"
+                  allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              </div>
+            </div>
+            <div class="publication-info">
+              <ul class="publication-topics" aria-label="Research topics">
+                <li><svg aria-hidden="true" focusable="false"><use href="#topic-agent"/></svg>Agentic Robotics</li>
+                <li><svg aria-hidden="true" focusable="false"><use href="#topic-learning"/></svg>Robot Learning</li>
+              </ul>
+              <h3 class="publication-title" id="thinking-with-memory-title"><a href="https://youtu.be/VUyRaD5ys6U" target="_blank" rel="noopener noreferrer">Thinking-with-Memory: Empowering Robots with Transferable Embodied Cognition</a></h3>
+              <p class="publication-authors"><strong>Jin Wang</strong>, Nikos Tsagarakis</p>
+              <p class="publication-venue">Under review</p>
+              <ul class="publication-links" aria-label="Publication links">
+                <li><a href="https://youtu.be/VUyRaD5ys6U" target="_blank" rel="noopener noreferrer">Video</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="publication" data-dot-glass aria-labelledby="staircase-policy-title">
+            <a class="publication-preview" data-publication-preview href="https://s1ghhh.github.io/staircase-policy/#real" aria-label="Watch a real-robot demo for Staircase Policy" target="_blank" rel="noopener noreferrer">
+              <video muted playsinline loop preload="none" aria-hidden="true"
+                poster="images/publications/staircase-policy.webp" data-preview-src="videos/publications/staircase-policy.mp4" width="480" height="270"></video>
+              <span class="publication-play" aria-hidden="true"></span>
+            </a>
+            <div class="publication-info">
+              <ul class="publication-topics" aria-label="Research topics">
+                <li><svg aria-hidden="true" focusable="false"><use href="#topic-foundation-model"/></svg>Robot Foundation Model</li>
+                <li><svg aria-hidden="true" focusable="false"><use href="#topic-learning"/></svg>Robot Learning</li>
+              </ul>
+              <h3 class="publication-title" id="staircase-policy-title"><a href="https://s1ghhh.github.io/staircase-policy/" target="_blank" rel="noopener noreferrer">Staircase Policy: Streaming Inference for World-Action Models with Large Action Chunks</a></h3>
+              <p class="publication-authors">Guoheng Sun, Chen Chen, <strong>Jin Wang</strong>, Ang Li, Teresa Lv</p>
+              <p class="publication-venue">arXiv preprint · 2026</p>
+              <ul class="publication-links" aria-label="Publication links">
+                <li><a href="https://s1ghhh.github.io/staircase-policy/" target="_blank" rel="noopener noreferrer">Website</a></li>
+                <li><a href="https://arxiv.org/pdf/2609.36471" target="_blank" rel="noopener noreferrer">arXiv</a></li>
+                <li><a href="https://s1ghhh.github.io/staircase-policy/#videos" target="_blank" rel="noopener noreferrer">Video</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="publication" data-dot-glass aria-labelledby="intention-title">
+            <a class="publication-preview" data-publication-preview href="https://youtu.be/kCupbUgBtXQ" aria-label="Watch the video for INTENTION: Inferring Tendencies of Humanoid Robot Motion Through Interactive Intuition and Grounded VLM" target="_blank" rel="noopener noreferrer">
+              <video muted playsinline loop preload="none" aria-hidden="true"
+                poster="images/publications/intention.webp" data-preview-src="videos/publications/intention.mp4" width="768" height="432"></video>
+              <span class="publication-play" aria-hidden="true"></span>
+            </a>
+            <div class="publication-info">
+              <ul class="publication-topics" aria-label="Research topics">
+                <li><svg aria-hidden="true" focusable="false"><use href="#topic-humanoid"/></svg>Humanoids</li>
+                <li><svg aria-hidden="true" focusable="false"><use href="#topic-agent"/></svg>Agentic Robotics</li>
+              </ul>
+              <h3 class="publication-title" id="intention-title"><a href="https://robo-intention.github.io/" target="_blank" rel="noopener noreferrer">INTENTION: Inferring Tendencies of Humanoid Robot Motion Through Interactive Intuition and Grounded VLM</a></h3>
+              <p class="publication-authors"><strong>Jin Wang</strong>, Weijie Wang, Boyuan Deng, Heng Zhang, Rui Dai, Nikos Tsagarakis</p>
+              <p class="publication-venue">IEEE-RAS Humanoids 2025 · Oral</p>
+              <ul class="publication-links" aria-label="Publication links">
+                <li><a href="https://robo-intention.github.io/" target="_blank" rel="noopener noreferrer">Website</a></li>
+                <li><a href="https://arxiv.org/abs/2508.04931" target="_blank" rel="noopener noreferrer">arXiv</a></li>
+                <li><a href="https://youtu.be/kCupbUgBtXQ" target="_blank" rel="noopener noreferrer">Video</a></li>
+                <li><a href="https://ieeexplore.ieee.org/document/11203117" target="_blank" rel="noopener noreferrer">IEEE</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="publication" data-dot-glass aria-labelledby="robonurse-title">
+            <a class="publication-preview" data-publication-preview href="https://youtu.be/PBxVgi-bjHA" aria-label="Watch the video for RoboNurse-VLA: Robotic Scrub Nurse System based on Vision-Language-Action Model" target="_blank" rel="noopener noreferrer">
+              <video muted playsinline loop preload="none" aria-hidden="true"
+                poster="images/publications/robonurse.webp" data-preview-src="videos/publications/robonurse.mp4" width="768" height="432"></video>
+              <span class="publication-play" aria-hidden="true"></span>
+            </a>
+            <div class="publication-info">
+              <ul class="publication-topics" aria-label="Research topics">
+                <li><svg aria-hidden="true" focusable="false"><use href="#topic-foundation-model"/></svg>Robot Foundation Model</li>
+                <li><svg aria-hidden="true" focusable="false"><use href="#topic-medical"/></svg>Medical Robotics</li>
+              </ul>
+              <h3 class="publication-title" id="robonurse-title"><a href="https://robonurse-vla.github.io/" target="_blank" rel="noopener noreferrer">RoboNurse-VLA: Robotic Scrub Nurse System based on Vision-Language-Action Model</a></h3>
+              <p class="publication-authors">Shunlei Li, <strong>Jin Wang</strong>, Rui Dai, Wanyu Ma, Wing Yin Ng, Yingbai Hu, Zheng Li</p>
+              <p class="publication-venue">IEEE/RSJ IROS 2025 · Oral</p>
+              <ul class="publication-links" aria-label="Publication links">
+                <li><a href="https://robonurse-vla.github.io/" target="_blank" rel="noopener noreferrer">Website</a></li>
+                <li><a href="https://arxiv.org/abs/2409.19590" target="_blank" rel="noopener noreferrer">arXiv</a></li>
+                <li><a href="https://youtu.be/PBxVgi-bjHA" target="_blank" rel="noopener noreferrer">Video</a></li>
+                <li><a href="https://doi.org/10.1109/IROS60139.2025.11246030" target="_blank" rel="noopener noreferrer">IEEE</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="publication" data-dot-glass aria-labelledby="graph-fusion-title">
+            <a class="publication-preview" href="https://doi.org/10.1016/j.inffus.2026.104193" aria-label="Open Information-Theoretic Graph Fusion with Vision-Language-Action Model for Policy Reasoning and Dual Robotic Control" target="_blank" rel="noopener noreferrer">
+              <img src="images/publications/graph-fusion.webp" alt="Graph fusion framework and examples of cooperation between two robotic arms" width="768" height="432" loading="lazy" decoding="async">
+            </a>
+            <div class="publication-info">
+              <ul class="publication-topics" aria-label="Research topics">
+                <li><svg aria-hidden="true" focusable="false"><use href="#topic-foundation-model"/></svg>Robot Foundation Model</li>
+                <li><svg aria-hidden="true" focusable="false"><use href="#topic-dual-arm"/></svg>Dual-Arm Manipulation</li>
+              </ul>
+              <h3 class="publication-title" id="graph-fusion-title"><a href="https://doi.org/10.1016/j.inffus.2026.104193" target="_blank" rel="noopener noreferrer">Information-Theoretic Graph Fusion with Vision-Language-Action Model for Policy Reasoning and Dual Robotic Control</a></h3>
+              <p class="publication-authors">Shunlei Li, Longsen Gao, <strong>Jin Wang</strong>, Chang Che, Xi Xiao, Jiuwen Cao, Yingbai Hu, Hamid Reza Karimi</p>
+              <p class="publication-venue">Information Fusion · 2026</p>
+              <ul class="publication-links" aria-label="Publication links">
+                <li><a href="https://arxiv.org/abs/2508.05342" target="_blank" rel="noopener noreferrer">arXiv</a></li>
+                <li><a href="https://doi.org/10.1016/j.inffus.2026.104193" target="_blank" rel="noopener noreferrer">Journal</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="publication" data-dot-glass aria-labelledby="learning-to-recover-title">
+            <a class="publication-preview" data-publication-preview href="https://www.youtube.com/watch?v=78Ur4Cb2AS4" aria-label="Watch the video for Learning to Recover: Dynamic Reward Shaping with Wheel-Leg Coordination for Fallen Robots" target="_blank" rel="noopener noreferrer">
+              <video muted playsinline loop preload="none" aria-hidden="true"
+                poster="images/publications/learning-to-recover.webp" data-preview-src="videos/publications/learning-to-recover.mp4" width="768" height="432"></video>
+              <span class="publication-play" aria-hidden="true"></span>
+            </a>
+            <div class="publication-info">
+              <ul class="publication-topics" aria-label="Research topics">
+                <li><svg aria-hidden="true" focusable="false"><use href="#topic-wheels"/></svg>Wheeled-Legged Robots</li>
+                <li><svg aria-hidden="true" focusable="false"><use href="#topic-reinforcement"/></svg>Reinforcement Learning</li>
+              </ul>
+              <h3 class="publication-title" id="learning-to-recover-title"><a href="https://boyuandeng.github.io/L2R-WheelLegCoordination/" target="_blank" rel="noopener noreferrer">Learning to Recover: Dynamic Reward Shaping with Wheel-Leg Coordination for Fallen Robots</a></h3>
+              <p class="publication-authors">Boyuan Deng, Luca Rossini, <strong>Jin Wang</strong>, Weijie Wang, Dimitrios Kanoulas, Nikolaos Tsagarakis</p>
+              <p class="publication-venue">arXiv preprint · 2025</p>
+              <ul class="publication-links" aria-label="Publication links">
+                <li><a href="https://boyuandeng.github.io/L2R-WheelLegCoordination/" target="_blank" rel="noopener noreferrer">Website</a></li>
+                <li><a href="https://arxiv.org/abs/2506.05516" target="_blank" rel="noopener noreferrer">arXiv</a></li>
+                <li><a href="https://www.youtube.com/watch?v=78Ur4Cb2AS4" target="_blank" rel="noopener noreferrer">Video</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="publication" data-dot-glass aria-labelledby="hypermotion-title">
+            <div class="publication-preview" data-publication-preview data-youtube-id="P-Y_fzpjlhY">
+              <a href="https://youtu.be/P-Y_fzpjlhY" aria-label="Watch the video for HYPERmotion: Learning Hybrid Behavior Planning for Autonomous Loco-manipulation" target="_blank" rel="noopener noreferrer">
+                <img src="images/publications/hypermotion.webp" alt="HYPERmotion robot demonstration" width="768" height="432" loading="lazy" decoding="async">
+                <span class="publication-play" aria-hidden="true"></span>
+              </a>
+              <div class="publication-embed">
+                <iframe title="HYPERmotion demo preview" aria-hidden="true" tabindex="-1"
+                  allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              </div>
+            </div>
+            <div class="publication-info">
+              <ul class="publication-topics" aria-label="Research topics">
+                <li><svg aria-hidden="true" focusable="false"><use href="#topic-learning"/></svg>Robot Learning</li>
+                <li><svg aria-hidden="true" focusable="false"><use href="#topic-humanoid"/></svg>Humanoids</li>
+              </ul>
+              <h3 class="publication-title" id="hypermotion-title"><a href="https://hy-motion.github.io/" target="_blank" rel="noopener noreferrer">HYPERmotion: Learning Hybrid Behavior Planning for Autonomous Loco-manipulation</a></h3>
+              <p class="publication-authors"><strong>Jin Wang</strong>, Rui Dai, Weijie Wang, Luca Rossini, Francesco Ruscelli, Nikos Tsagarakis</p>
+              <p class="publication-venue">CoRL 2024</p>
+              <ul class="publication-links" aria-label="Publication links">
+                <li><a href="https://hy-motion.github.io/" target="_blank" rel="noopener noreferrer">Website</a></li>
+                <li><a href="https://arxiv.org/abs/2406.14655" target="_blank" rel="noopener noreferrer">arXiv</a></li>
+                <li><a href="https://youtu.be/P-Y_fzpjlhY" target="_blank" rel="noopener noreferrer">Video</a></li>
+                <li><a href="https://openreview.net/forum?id=ma7McOiCZY" target="_blank" rel="noopener noreferrer">OpenReview</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="publication" data-dot-glass aria-labelledby="autonomous-planning-title">
+            <a class="publication-preview" data-publication-preview href="https://youtu.be/mmnaxthEX34" aria-label="Watch the video for Autonomous Behavior Planning For Humanoid Loco-manipulation Through Grounded Language Model" target="_blank" rel="noopener noreferrer">
+              <video muted playsinline loop preload="none" aria-hidden="true"
+                poster="images/publications/autonomous-planning.webp" data-preview-src="videos/publications/autonomous-planning.mp4" width="768" height="432"></video>
+              <span class="publication-play" aria-hidden="true"></span>
+            </a>
+            <div class="publication-info">
+              <ul class="publication-topics" aria-label="Research topics">
+                <li><svg aria-hidden="true" focusable="false"><use href="#topic-learning"/></svg>Robot Learning</li>
+                <li><svg aria-hidden="true" focusable="false"><use href="#topic-humanoid"/></svg>Humanoids</li>
+              </ul>
+              <h3 class="publication-title" id="autonomous-planning-title"><a href="https://arxiv.org/abs/2408.08282" target="_blank" rel="noopener noreferrer">Autonomous Behavior Planning For Humanoid Loco-manipulation Through Grounded Language Model</a></h3>
+              <p class="publication-authors"><strong>Jin Wang</strong>, Arturo Laurenzi, Nikos Tsagarakis</p>
+              <p class="publication-venue">IEEE/RSJ IROS 2024 · Oral</p>
+              <ul class="publication-links" aria-label="Publication links">
+                <li><a href="https://arxiv.org/abs/2408.08282" target="_blank" rel="noopener noreferrer">arXiv</a></li>
+                <li><a href="https://youtu.be/mmnaxthEX34" target="_blank" rel="noopener noreferrer">Video</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="publication" data-dot-glass aria-labelledby="grounding-language-title">
+            <a class="publication-preview" href="https://arxiv.org/abs/2409.01326" aria-label="Open Grounding Language Models in Autonomous Loco-manipulation Tasks" target="_blank" rel="noopener noreferrer">
+              <img src="images/publications/grounding-language.webp" alt="Language grounding and task graph pipeline for the CENTAURO robot" width="768" height="432" loading="lazy" decoding="async">
+            </a>
+            <div class="publication-info">
+              <ul class="publication-topics" aria-label="Research topics">
+                <li><svg aria-hidden="true" focusable="false"><use href="#topic-manipulation"/></svg>Loco-Manipulation</li>
+                <li><svg aria-hidden="true" focusable="false"><use href="#topic-language"/></svg>Language Grounding</li>
+              </ul>
+              <h3 class="publication-title" id="grounding-language-title"><a href="https://arxiv.org/abs/2409.01326" target="_blank" rel="noopener noreferrer">Grounding Language Models in Autonomous Loco-manipulation Tasks</a></h3>
+              <p class="publication-authors"><strong>Jin Wang</strong>, Nikos Tsagarakis</p>
+              <p class="publication-venue">ICRA@40 · 2024</p>
+              <ul class="publication-links" aria-label="Publication links">
+                <li><a href="https://arxiv.org/abs/2409.01326" target="_blank" rel="noopener noreferrer">arXiv</a></li>
+                <li><a href="https://arxiv.org/pdf/2409.01326" target="_blank" rel="noopener noreferrer">PDF</a></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+        <div class="research-more">
+          <a href="https://scholar.google.com/citations?user=hqhsz-IAAAAJ" target="_blank" rel="noopener noreferrer">Explore All Publications</a>
+        </div>
+      </div>
+    </section>
+    <section class="project-section" id="project" aria-labelledby="project-title">
+      <div class="project-inner">
+        <h2 id="project-title">Projects in Progress</h2>
+        <div class="project-gallery">
+          <article class="exhibit exhibit--aura" data-dot-glass aria-labelledby="aura-os-title">
+            <img class="exhibit-art" src="images/projects/aura-os.webp" alt="Original AURA-OS architecture showing the embodied agent, on-device deployment, and robot hardware" width="1920" height="854" loading="lazy" decoding="async">
+            <div class="exhibit-caption">
+              <h3 id="aura-os-title">AURA-OS</h3>
+              <p>Building a robot operating system where agents coordinate model inference, task planning, and execution on the robot.</p>
+            </div>
+            <button class="exhibit-open" type="button" aria-haspopup="dialog"
+                    aria-controls="project-detail" aria-labelledby="aura-os-title" hidden>
+              <span aria-hidden="true">+</span>
+            </button>
+            <template>
+              <div class="project-detail-overview project-detail-overview--wide">
+                <div class="project-detail-copy">
+                <p class="project-detail-lead">AURA-OS is an on-robot runtime for coordinating agents, foundation models, and the skills a robot uses to act.</p>
+                <h3>From instructions to execution</h3>
+                <p>The agent interprets a task, queries perception when it needs information, and selects skills that the robot can execute. Feedback from perception and execution gives the planner a way to adapt as the task unfolds.</p>
+                <h3>On-device deployment</h3>
+                <p>I’m developing the interfaces for model inference, skill invocation, and execution feedback, with a focus on what can run onboard when latency or connectivity is limited.</p>
+                </div>
+              </div>
+            </template>
+          </article>
+          <article class="exhibit exhibit--care" data-dot-glass aria-labelledby="autonomous-care-title">
+            <img class="exhibit-art" src="images/projects/operating-room.webp" alt="Concept illustration of a humanoid and robotic arm exchanging an instrument while a wheeled robot brings supplies to a simulated operating room" width="1120" height="1400" loading="lazy" decoding="async">
+            <div class="exhibit-caption">
+              <h3 id="autonomous-care-title">Autonomous Care &amp; Surgery</h3>
+              <p>Exploring how humanoids, robotic arms, and mobile robots can coordinate instrument preparation, transport, and handovers in an operating room.</p>
+            </div>
+            <button class="exhibit-open" type="button" aria-haspopup="dialog"
+                    aria-controls="project-detail" aria-labelledby="autonomous-care-title" hidden>
+              <span aria-hidden="true">+</span>
+            </button>
+            <template>
+              <div class="project-detail-overview">
+                <div class="project-detail-copy">
+                <p class="project-detail-lead">I’m exploring how humanoids, robotic arms, and mobile robots could assist staff with instrument preparation, transport, and handovers.</p>
+                <h3>Multi-robot coordination</h3>
+                <p>A mobile robot can bring supplies to a work area, an arm can prepare or organize items, and a humanoid can handle handovers. The research question is how each platform can share task progress and adapt when a person changes the plan.</p>
+                <h3>Evaluation setting</h3>
+                <p>A simulated operating room provides a setting for studying task coordination, human confirmation, and recovery from interrupted handovers.</p>
+                </div>
+              </div>
+              <section class="project-detail-demo" aria-labelledby="care-demo-title">
+                <h3 id="care-demo-title">RoboAssist demo</h3>
+                <p>This related research clip shows Unitree G1 in a simulated surgical-assistance workflow.</p>
+                <video controls playsinline preload="none" poster="images/publications/roboassist.webp"
+                       src="videos/publications/roboassist.mp4" width="640" height="360"
+                       aria-label="RoboAssist robot demonstration"></video>
+                <a href="https://roboassist.github.io/#project-video" target="_blank" rel="noopener noreferrer">Watch the full RoboAssist demo</a>
+              </section>
+            </template>
+          </article>
+          <article class="exhibit exhibit--model exhibit--overlay" data-dot-glass aria-labelledby="robot-native-model-title">
+            <img class="exhibit-art" src="images/projects/robot-native-model.webp" alt="Concept illustration of a robotic wrist and hand surrounded by sensorimotor feedback loops" width="1439" height="810" loading="lazy" decoding="async">
+            <div class="exhibit-caption">
+              <h3 id="robot-native-model-title">Robot-Native Model</h3>
+              <p>Exploring an alternative to VLA and WAM built around the robot’s body, actions, and closed-loop sensorimotor feedback.</p>
+            </div>
+            <button class="exhibit-open" type="button" aria-haspopup="dialog"
+                    aria-controls="project-detail" aria-labelledby="robot-native-model-title" hidden>
+              <span aria-hidden="true">+</span>
+            </button>
+            <template>
+              <div class="project-detail-overview">
+                <div class="project-detail-copy">
+                <p class="project-detail-lead">This project explores a model architecture organized around a robot’s body, actions, and sensorimotor feedback.</p>
+                <h3>Representing action and feedback</h3>
+                <p>I’m investigating how body state, recent actions, and observations can be represented together. The goal is to let the model reason about the effect of a motion and use new feedback to adjust the next action.</p>
+                <h3>Evaluation direction</h3>
+                <p>Contact-rich and mobile manipulation tasks offer a way to test whether these representations help a robot adapt when observations, contact conditions, or the task change.</p>
+                </div>
+              </div>
+            </template>
+          </article>
+          <article class="exhibit exhibit--design" data-dot-glass aria-labelledby="robot-design-title">
+            <img class="exhibit-art" src="images/projects/robot-hand-design.webp" alt="Concept illustration of four robotic end-effectors with one, two, three, and four fingers" width="1440" height="720" loading="lazy" decoding="async">
+            <div class="exhibit-caption">
+              <h3 id="robot-design-title">AI-Augmented Robot Design</h3>
+              <p>Using AI to explore new robot structures, starting with hand designs ranging from a single articulated finger to four-finger configurations.</p>
+            </div>
+            <button class="exhibit-open" type="button" aria-haspopup="dialog"
+                    aria-controls="project-detail" aria-labelledby="robot-design-title" hidden>
+              <span aria-hidden="true">+</span>
+            </button>
+            <template>
+              <div class="project-detail-overview">
+                <div class="project-detail-copy">
+                <p class="project-detail-lead">I’m using AI to explore how hand geometry, actuation, and sensing can be designed together for particular manipulation tasks.</p>
+                <h3>From one to four fingers</h3>
+                <p>The project starts with a family of end-effectors ranging from single-finger mechanisms to four-finger hands. The designs make it possible to compare reach, contact options, grasp stability, and mechanical complexity.</p>
+                <h3>From design to evaluation</h3>
+                <p>The workflow uses task requirements to propose candidate mechanisms, then evaluates promising designs through simulation and physical prototyping.</p>
+                </div>
+              </div>
+            </template>
+          </article>
+          <article class="exhibit exhibit--recursive" data-dot-glass aria-labelledby="recursive-self-evolving-title">
+            <img class="exhibit-art" src="images/projects/recursive-self-evolving.webp" alt="Concept illustration of a robot arm refining its approach to grasp a cube across successive attempts" width="1120" height="840" loading="lazy" decoding="async">
+            <div class="exhibit-caption">
+              <h3 id="recursive-self-evolving-title">Robotic Recursive Self-Evolving</h3>
+              <p>Exploring how robots can learn from task outcomes, revise their policies, and test those revisions in subsequent attempts.</p>
+            </div>
+            <button class="exhibit-open" type="button" aria-haspopup="dialog"
+                    aria-controls="project-detail" aria-labelledby="recursive-self-evolving-title" hidden>
+              <span aria-hidden="true">+</span>
+            </button>
+            <template>
+              <div class="project-detail-overview">
+                <div class="project-detail-copy">
+                <p class="project-detail-lead">This project studies how a deployed robot can use the outcomes of earlier attempts to improve later decisions.</p>
+                <h3>Learning from experience</h3>
+                <p>The robot records what it tried, what changed in the scene, and where execution succeeded or failed. Those episodes can inform a revision to the task plan, skill selection, or recovery behavior.</p>
+                <h3>Testing revisions</h3>
+                <p>Candidate revisions can be evaluated against the existing policy on repeat trials and related tasks. I’m interested in when a change improves autonomy across conditions and when it needs more evidence.</p>
+                </div>
+              </div>
+            </template>
+          </article>
+          <article class="exhibit exhibit--teaser" data-dot-glass aria-labelledby="next-project-title">
+            <div class="exhibit-caption">
+              <h3 id="next-project-title">To Be Revealed</h3>
+            </div>
+          </article>
+        </div>
+      </div>
+      <dialog class="project-dialog" id="project-detail" aria-labelledby="project-detail-title" data-dot-glass>
+        <header class="project-detail-header">
+          <h2 id="project-detail-title"></h2>
+          <form method="dialog">
+            <button class="project-detail-close" type="submit" aria-label="Close project details" autofocus>
+              <span aria-hidden="true">×</span>
+            </button>
+          </form>
+        </header>
+        <div class="project-detail-body"></div>
+      </dialog>
+    </section>
+    <section class="robots-section" id="robots" aria-labelledby="robots-title">
+      <div class="robots-inner">
+        <h2 id="robots-title">Robots</h2>
+        <p class="robots-subtitle">Robots that I have worked with!</p>
+        <div class="robots-layout">
+          <aside class="robot-profile" data-dot-glass aria-label="Robot information" hidden>
+            <div class="robot-profile-copy">
+              <div aria-live="polite" aria-atomic="true">
+                <h3 id="robot-profile-name">Explore the robots</h3>
+                <p id="robot-profile-description">Hover over a robot or tap it to learn about it.</p>
+              </div>
+            </div>
+            <div class="robot-choice">
+              <select id="robot-picker" aria-label="Find a robot">
+                <option value="">Find a robot</option>
+              </select>
+            </div>
+          </aside>
+          <figure class="robots-stage">
+            <img src="images/robots/robot-family.webp?v=2" width="2048" height="1541" alt="Illustrated family portrait of Jin Wang seated among 23 robotic platforms" loading="lazy" decoding="async">
+            <svg class="robot-overlay" viewBox="0 0 2048 1541" aria-hidden="true" focusable="false">
+              <defs>
+                <g id="robot-silhouettes"></g>
+                <filter id="robot-portrait-edge" x="-2%" y="-2%" width="104%" height="104%">
+                  <feGaussianBlur stdDeviation="1"/>
+                </filter>
+                <linearGradient id="robot-track-mask" x1="0" y1="1240" x2="0" y2="1480" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="white" stop-opacity="0"/>
+                  <stop offset=".42" stop-color="white" stop-opacity=".34"/>
+                  <stop offset=".67" stop-color="white" stop-opacity=".34"/>
+                  <stop offset="1" stop-color="white" stop-opacity="0"/>
+                </linearGradient>
+                <mask id="robot-portrait-mask" x="0" y="0" width="1" height="1"
+                      maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox" mask-type="alpha">
+                  <g fill="white" transform="scale(.00048828125 .0006489292667)">
+                    <path d="M699 1244 C654 1263 616 1282 623 1307 S726 1351 800 1368 S876 1394 854 1415 S750 1467 648 1478"
+                          fill="none" stroke="url(#robot-track-mask)" stroke-width="12" stroke-linecap="round"/>
+                    <g filter="url(#robot-portrait-edge)">
+                      <use href="#robot-silhouettes"/>
+                      <path fill-rule="evenodd" d="M842,462 881,468 884,480 891,481 891,525 886,526 883,532 875,534 875,529 864,529 862,534 861,529 857,528 856,540
+                        839,540 838,530 822,530 814,527 813,480 817,479 818,472 828,472 829,463 840,464Z M998,517 1006,517 1007,521 1033,521
+                        1035,523 1040,523 1041,518 1043,518 1044,522 1050,524 1056,535 1057,542 1069,551 1070,560 1072,561 1072,581 1068,582
+                        1067,585 1069,607 1063,609 1060,628 1060,639 1064,641 1065,651 1070,656 1071,647 1073,646 1075,652 1087,664 1092,664
+                        1098,669 1104,669 1114,679 1120,679 1128,686 1144,693 1153,709 1157,712 1164,734 1167,762 1174,779 1174,835 1177,838
+                        1177,861 1179,863 1178,874 1166,890 1164,900 1160,907 1152,912 1154,935 1159,951 1173,972 1175,981 1157,997
+                        1153,1007 1148,1009 1148,1025 1150,1025 1150,1039 1148,1040 1149,1066 1153,1068 1153,1077 1159,1082 1171,1085
+                        1173,1107 1186,1108 1186,1112 1178,1121 1157,1136 1157,1165 1165,1280 1158,1281 1153,1273 1153,1266 1148,1265
+                        1146,1284 1132,1284 1123,1157 1119,1135 1115,1132 1113,1102 1111,1097 1101,1097 1100,1088 1091,1087 1084,1071
+                        1077,1070 1075,1076 1075,1084 1077,1084 1079,1096 1077,1124 1081,1125 1081,1135 1075,1174 1073,1178 1068,1178
+                        1069,1193 1072,1196 1071,1264 1066,1266 1068,1268 1066,1276 1043,1285 1036,1285 1038,1288 1039,1327 1047,1345
+                        1048,1368 1044,1378 1045,1382 1040,1386 1036,1386 1033,1391 994,1391 986,1389 986,1387 973,1381 973,1362 969,1360
+                        970,1342 975,1340 975,1331 977,1330 976,1313 979,1306 980,1293 986,1278 986,1271 975,1261 977,1255 974,1254 974,1242
+                        979,1229 988,1187 999,1157 998,1150 988,1149 988,1126 992,1108 989,1060 944,1061 938,1200 936,1201 935,1197 929,1197
+                        926,1185 923,1185 916,1280 897,1280 913,1069 913,1041 910,1039 910,1017 900,1013 893,1004 890,954 882,938 882,920
+                        880,918 883,910 881,897 890,895 886,879 895,877 899,868 902,850 908,848 908,840 914,842 908,836 900,820 901,811
+                        904,808 904,791 902,791 898,778 898,756 895,752 896,744 904,744 903,728 907,726 906,722 909,720 914,693 918,687
+                        921,687 934,674 942,674 942,672 947,670 956,670 961,663 978,661 983,657 991,656 999,646 999,641 995,635 991,635
+                        989,628 983,627 981,621 973,613 968,599 964,598 958,577 958,535 960,533 969,534 971,525 981,527 989,523 989,518Z
+                        M1086,1070 1091,1071 1090,1066 1086,1066Z M1138,1168 1139,1180 1142,1180 1140,1149 1138,1149Z"/>
+                    </g>
+                  </g>
+                </mask>
+                <radialGradient id="robot-shadow-fade">
+                  <stop stop-color="white"/>
+                  <stop offset=".44" stop-color="white" stop-opacity=".52"/>
+                  <stop offset="1" stop-color="white" stop-opacity="0"/>
+                </radialGradient>
+                <mask id="robot-floor-shadow-mask" x="0" y="0" width="1" height="1"
+                      maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox" mask-type="alpha">
+                  <g fill="url(#robot-shadow-fade)" transform="scale(.00048828125 .0006489292667)">
+                    <ellipse cx="231" cy="574" rx="202" ry="27"/>
+                    <ellipse cx="549" cy="556" rx="173" ry="25"/>
+                    <ellipse cx="846" cy="520" rx="60" ry="13"/>
+                    <ellipse cx="1025" cy="539" rx="88" ry="16"/>
+                    <ellipse cx="1235" cy="617" rx="88" ry="17"/>
+                    <ellipse cx="1386" cy="655" rx="89" ry="16"/>
+                    <ellipse cx="1652" cy="608" rx="133" ry="20"/>
+                    <ellipse cx="1847" cy="840" rx="183" ry="24"/>
+                    <ellipse cx="457" cy="944" rx="179" ry="30"/>
+                    <ellipse cx="768" cy="938" rx="134" ry="26"/>
+                    <ellipse cx="1484" cy="782" rx="126" ry="25"/>
+                    <ellipse cx="1235" cy="927" rx="103" ry="19"/>
+                    <ellipse cx="1406" cy="991" rx="93" ry="17"/>
+                    <ellipse cx="1718" cy="993" rx="119" ry="20"/>
+                    <ellipse cx="138" cy="1271" rx="120" ry="23"/>
+                    <ellipse cx="352" cy="1270" rx="100" ry="19"/>
+                    <ellipse cx="536" cy="1278" rx="96" ry="19"/>
+                    <ellipse cx="1035" cy="1279" rx="170" ry="24"/>
+                    <ellipse cx="1011" cy="1385" rx="71" ry="18"/>
+                    <ellipse cx="769" cy="1367" rx="91" ry="20"/>
+                    <ellipse cx="1391" cy="1287" rx="134" ry="22"/>
+                    <ellipse cx="1685" cy="1270" rx="115" ry="21"/>
+                    <ellipse cx="1927" cy="1330" rx="125" ry="23"/>
+                  </g>
+                </mask>
+                <mask id="robot-spotlight-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="2048" height="1541">
+                  <use id="robot-spotlight-shape" fill="white" stroke="white" stroke-width="3.5" stroke-linejoin="round"/>
+                </mask>
+              </defs>
+              <image class="robot-spotlight" id="robot-spotlight" width="2048" height="1541" mask="url(#robot-spotlight-mask)"/>
+              <use class="robot-ring" id="robot-ring"/>
+              <g id="robot-hits"></g>
+            </svg>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="contact-inner" data-dot-glass>
+        <div class="contact-copy">
+          <h2 id="contact-title">Get in touch</h2>
+          <p>I’m happy to talk about robot design, robot learning, entrepreneurship, academic collaboration, or any related topic.</p>
+        </div>
+        <ul class="contact-links" aria-label="Contact links">
+          <li>
+            <a href="mailto:wangshin.v@gmail.com">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M3 6h18v12H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>wangshin.v@gmail.com</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/jin-wang-01/" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-inner">
+        <small>© 2026 Jin Wang</small>
+        <a href="#home">Back to top</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

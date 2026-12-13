@@ -1,0 +1,7 @@
+Poppins Light and Poppins SemiBold
+Indian Type Foundry, distributed under the SIL Open Font License 1.1.
+See Poppins-OFL.txt.
+
+MiSans Latin
+This site uses an embedded MiSans Latin font from Xiaomi.
+Font and license information: https://hyperos.mi.com/font/en/download/
