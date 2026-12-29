@@ -127,10 +127,12 @@ body.has-side-nav .site-header {
   position: fixed;
   z-index: 4;
   top: clamp(1rem, 5vh, 3.6rem);
-  bottom: clamp(1rem, 5vh, 3.6rem);
+  bottom: auto;
   left: clamp(1rem, 2.3vw, 2.5rem);
   display: flex;
   width: clamp(15rem, 16vw, 21rem);
+  max-height: calc(100vh - clamp(2rem, 10vh, 7.2rem));
+  overflow-y: auto;
   flex-direction: column;
   padding: clamp(1.1rem, 2vw, 1.65rem);
   border: 1px solid var(--glass-edge);
@@ -201,7 +203,7 @@ body.has-side-nav .side-rail {
 .side-nav {
   display: grid;
   gap: .42rem;
-  margin: 1.3rem 0 auto;
+  margin: 1.3rem 0 3rem;
 }
 
 .side-nav a {
@@ -836,7 +838,7 @@ body.has-side-nav .side-rail {
   backdrop-filter: blur(10px);
   opacity: calc(.88 + var(--research-focus) * .12);
   transform: translateY(calc(var(--research-focus) * -.3rem))
-    scale(calc(1 + var(--research-focus) * .035));
+    scale(calc(1 + var(--research-focus) * .06));
   transition: opacity .42s ease, transform .42s cubic-bezier(.2, .7, .25, 1), box-shadow .42s ease;
 }
 
