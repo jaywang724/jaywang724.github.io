@@ -3,7 +3,7 @@ function createHeroDots(canvas, hero, motionPreference) {
   const surface = hero.parentElement;
   const focus = { x: 0, y: 0, strength: 0 };
   const opacitySteps = 16;
-  const dotScale = 16;
+  const dotScale = 8;
   let columns = [];
   let pointer = null;
   let robotHover = false;
