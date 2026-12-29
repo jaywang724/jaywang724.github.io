@@ -18,7 +18,7 @@
   const floorColumns = 26;
   const floorRows = 17;
   const floorPoints = floorColumns * floorRows;
-  const floorDotScale = 2;
+  const floorDotScale = 4;
   const scatterStrength = 1.55;
   const panSeconds = 1.46;
   const g1End = G1Motion.timing.end;
