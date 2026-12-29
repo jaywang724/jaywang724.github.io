@@ -1707,6 +1707,10 @@ body.has-side-nav .side-rail {
       var(--surface);
   }
 
+  .site-nav a {
+    font-size: 1rem;
+  }
+
   .hero-inner {
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
@@ -1869,6 +1873,14 @@ body.has-side-nav .side-rail {
 }
 
 @media (max-width: 24rem) {
+  .site-nav {
+    column-gap: .38rem;
+  }
+
+  .site-nav a {
+    font-size: .88rem;
+  }
+
   .role {
     letter-spacing: .07em;
   }
