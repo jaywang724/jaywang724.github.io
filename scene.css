@@ -203,7 +203,7 @@ body.has-side-nav .side-rail {
 .side-nav {
   display: grid;
   gap: .42rem;
-  margin: 1.3rem 0 3rem;
+  margin: 1.3rem 0 4.5rem;
 }
 
 .side-nav a {
@@ -1012,8 +1012,20 @@ body.has-side-nav .side-rail {
 }
 
 .publication-venue {
-  margin-top: .28rem;
-  font-style: italic;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-top: .42rem;
+  padding: .18rem .55rem;
+  border: 1px solid color-mix(in srgb, var(--line) 72%, var(--accent) 28%);
+  border-radius: .5rem;
+  background: var(--code);
+  color: var(--code-ink);
+  font-size: .8rem;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: .015em;
+  line-height: 1.35;
 }
 
 .publication-links {
