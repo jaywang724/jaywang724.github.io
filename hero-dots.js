@@ -34,7 +34,7 @@ function createHeroDots(canvas, hero, motionPreference) {
 
     const focusX = focus.x - left;
     const focusY = focus.y - top + offset;
-    const hoverRadius = width < 832 ? 62 : 78;
+    const hoverRadius = width < 832 ? 124 : 156;
     const flow = .46 * waveTime + .32 * Math.sin(.43 * waveTime);
     const returnFlow = .35 * waveTime + .26 * Math.sin(.39 * waveTime);
     const fills = Array.from({ length: opacitySteps + 1 }, () => new Path2D());
@@ -113,7 +113,7 @@ function createHeroDots(canvas, hero, motionPreference) {
     surface.style.setProperty('--hero-height', `${heroHeight}px`);
 
     const compact = width < 832;
-    spacing = compact ? 21 : 25;
+    spacing = compact ? 25 : 30;
     centerY = heroHeight * (compact ? .65 : .46);
     firstRow = (heroHeight % spacing + spacing) / 2;
     fadeStart = .84 * heroHeight;
