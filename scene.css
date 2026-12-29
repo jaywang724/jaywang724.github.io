@@ -130,7 +130,7 @@ body.has-side-nav .site-header {
   bottom: clamp(1rem, 5vh, 3.6rem);
   left: clamp(1rem, 2.3vw, 2.5rem);
   display: flex;
-  width: clamp(16rem, 18vw, 22rem);
+  width: clamp(15rem, 16vw, 21rem);
   flex-direction: column;
   padding: clamp(1.1rem, 2vw, 1.65rem);
   border: 1px solid var(--glass-edge);
@@ -159,7 +159,7 @@ body.has-side-nav .side-rail {
 .side-name {
   margin: 0;
   color: var(--ink);
-  font-size: clamp(2.5rem, 3.2vw, 3.25rem);
+  font-size: clamp(2.125rem, 2.72vw, 2.76rem);
   font-weight: 600;
   letter-spacing: -.07em;
   line-height: 1;
@@ -168,7 +168,7 @@ body.has-side-nav .side-rail {
 .side-role {
   margin: 1.25rem 0 0;
   color: var(--accent);
-  font-size: 1.1rem;
+  font-size: .94rem;
   font-weight: 600;
   letter-spacing: .11em;
   line-height: 1.45;
@@ -178,7 +178,7 @@ body.has-side-nav .side-rail {
   display: block;
   margin: .85rem 0 0;
   color: var(--muted);
-  font-size: 1.15rem;
+  font-size: .98rem;
   line-height: 1.55;
 }
 
@@ -189,7 +189,7 @@ body.has-side-nav .side-rail {
   margin-top: .25rem;
   color: var(--code-ink);
   font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
-  font-size: .82rem;
+  font-size: .7rem;
   letter-spacing: -.015em;
   font-weight: 550;
   line-height: 1.55;
@@ -212,7 +212,7 @@ body.has-side-nav .side-rail {
   padding: .25rem .7rem;
   border-radius: .52rem;
   color: var(--muted);
-  font: 400 1.55rem/1.35 "MiSans Latin", MiSans, Poppins, system-ui, sans-serif;
+  font: 400 1.32rem/1.35 "MiSans Latin", MiSans, Poppins, system-ui, sans-serif;
   text-decoration: none;
   transition: color .2s ease, background-color .2s ease, padding-left .2s ease;
 }
@@ -243,7 +243,7 @@ body.has-side-nav .side-rail {
 .side-contact-title {
   margin: 0 0 .15rem;
   color: var(--ink);
-  font-size: 1.55rem;
+  font-size: 1.32rem;
   font-weight: 600;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -255,7 +255,7 @@ body.has-side-nav .side-rail {
   min-width: 0;
   gap: .52rem;
   color: var(--muted);
-  font: 400 1.1rem/1.4 "MiSans Latin", MiSans, system-ui, sans-serif;
+  font: 400 .94rem/1.4 "MiSans Latin", MiSans, system-ui, sans-serif;
   text-decoration: none;
   overflow-wrap: anywhere;
   transition: color .2s ease;
@@ -284,6 +284,13 @@ body.has-side-nav .side-rail {
     opacity: 1;
     transform: none;
     pointer-events: auto;
+  }
+}
+
+@media (min-width: 53rem) {
+  body.has-side-nav .portfolio-main {
+    padding-left: calc(clamp(15rem, 16vw, 21rem) + 1.25rem);
+    transition: padding-left .85s cubic-bezier(.2, .7, .25, 1);
   }
 }
 
@@ -320,7 +327,7 @@ body.has-side-nav .side-rail {
   align-items: center;
   min-height: 2.75rem;
   color: var(--muted);
-  font-size: .875rem;
+  font-size: 1.3125rem;
   font-family: "MiSans Latin", MiSans, Poppins, system-ui, sans-serif;
   font-weight: 400;
   text-decoration: none;
@@ -1820,6 +1827,7 @@ body.has-side-nav .side-rail {
   }
 
   .site-nav a {
+    font-size: 1rem;
     min-height: 2.45rem;
   }
 
