@@ -259,8 +259,12 @@
   function syncTyping() {
     for (const typewriter of typewriters) {
       window.clearTimeout(typewriter.timer);
-      if (motion.matches) showText(typewriter, false);
-      else beginTyping(typewriter, 260);
+      const isSideTypewriter = Boolean(typewriter.code.closest('.side-rail'));
+      if (motion.matches || (isSideTypewriter && !document.body.classList.contains('has-side-nav'))) {
+        showText(typewriter, false);
+      } else {
+        beginTyping(typewriter, 260);
+      }
     }
   }
 
