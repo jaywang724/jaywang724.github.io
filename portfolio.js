@@ -64,6 +64,7 @@
     if ((!currentlyActive && researchTop <= activateAt) ||
         (currentlyActive && researchTop <= deactivateAt)) {
       document.body.classList.add('has-side-nav');
+      if (!currentlyActive) window.dispatchEvent(new Event('portfolio-side-navshow'));
     } else if (currentlyActive && !isGoingDown && researchTop > deactivateAt) {
       document.body.classList.remove('has-side-nav');
     }
@@ -262,6 +263,13 @@
       else beginTyping(typewriter, 260);
     }
   }
+
+  window.addEventListener('portfolio-side-navshow', () => {
+    const sideTypewriter = typewriters[1];
+    if (!sideTypewriter || motion.matches) return;
+    window.clearTimeout(sideTypewriter.timer);
+    beginTyping(sideTypewriter);
+  });
 
   motion.addEventListener('change', syncTyping);
   syncTyping();
