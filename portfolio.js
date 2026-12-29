@@ -4,6 +4,7 @@
   const header = document.querySelector('.site-header');
   const research = document.querySelector('#research');
   const about = document.querySelector('.about-inner');
+  const publications = Array.from(document.querySelectorAll('.publication'));
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let activeHash;
   let navFrame = 0;
@@ -54,6 +55,23 @@
     const progress = Math.max(0, Math.min(1,
       (viewportHeight * .88 - aboutBox.top) / Math.max(aboutBox.height * .38, viewportHeight * .55)));
     about.style.setProperty('--about-progress', motion.matches ? '1' : progress.toFixed(3));
+
+    const viewportCenter = viewportHeight * .5;
+    let centeredPublication;
+    let centeredDistance = Infinity;
+    for (const publication of publications) {
+      const box = publication.getBoundingClientRect();
+      const distance = Math.abs((box.top + box.bottom) * .5 - viewportCenter);
+      const focus = motion.matches ? 0 : Math.max(0, 1 - distance / (viewportHeight * .68));
+      publication.style.setProperty('--research-focus', focus.toFixed(3));
+      if (distance < centeredDistance) {
+        centeredDistance = distance;
+        centeredPublication = publication;
+      }
+    }
+    for (const publication of publications) {
+      publication.dataset.centered = publication === centeredPublication && !motion.matches ? 'true' : 'false';
+    }
 
     const researchTop = research.getBoundingClientRect().top;
     const isGoingDown = window.scrollY >= (syncScrollEffects.lastScrollY ?? window.scrollY);
